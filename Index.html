@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐷 Pegpeg Pig — 朱碧麗應援會</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#f9c6d0;--pink-dark:#e8758a;--rose:#c0395a;--deep:#6b1530;
+  --cream:#fff8f0;--warm:#fde8ef;--pig:#f4a7b9;
+  --black:#1a0a10;--grey:#9a7a82;--light:#fdf0f4;
+  --gold:#d4a843;--shadow:0 8px 40px rgba(192,57,90,.15);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Noto Sans HK',sans-serif;
+  background:var(--cream);
+  color:var(--black);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* BG DECORATION */
+body::before{
+  content:'🐷';
+  position:fixed;top:-60px;right:-40px;
+  font-size:280px;opacity:.04;
+  pointer-events:none;z-index:0;
+  animation:float 8s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-20px) rotate(5deg)}}
+
+/* HERO */
+.hero{
+  position:relative;z-index:1;
+  text-align:center;
+  padding:60px 20px 40px;
+  background:linear-gradient(180deg,#fce4ec 0%,var(--cream) 100%);
+}
+.hero-badge{
+  display:inline-block;
+  background:var(--rose);color:white;
+  font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  padding:4px 14px;border-radius:20px;margin-bottom:18px;
+  animation:pop .5s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+
+.hero-pig{
+  font-size:5rem;
+  display:block;margin-bottom:12px;
+  animation:pigbounce 2s ease-in-out infinite;
+}
+@keyframes pigbounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.2rem,8vw,3.8rem);
+  color:var(--rose);
+  line-height:1.1;
+  margin-bottom:8px;
+  letter-spacing:-1px;
+}
+.hero-title span{font-style:italic;color:var(--deep);}
+.hero-sub{
+  font-size:clamp(.8rem,3vw,1rem);
+  color:var(--grey);
+  margin-bottom:6px;
+  letter-spacing:.5px;
+}
+.hero-drama{
+  font-size:.72rem;color:var(--pink-dark);
+  letter-spacing:.8px;margin-bottom:30px;
+}
+
+/* MEMBER COUNT */
+.counter-wrap{
+  display:inline-flex;align-items:center;gap:10px;
+  background:white;border-radius:40px;
+  padding:10px 22px;box-shadow:var(--shadow);
+  margin-bottom:40px;border:1.5px solid var(--pink);
+}
+.counter-num{
+  font-family:'Space Mono',monospace;
+  font-size:1.5rem;font-weight:700;color:var(--rose);
+  min-width:60px;text-align:center;
+}
+.counter-label{font-size:.78rem;color:var(--grey);}
+
+/* FORM SECTION */
+.form-section{
+  position:relative;z-index:1;
+  max-width:560px;margin:0 auto;
+  padding:0 20px 20px;
+}
+.form-card{
+  background:white;border-radius:24px;
+  padding:32px 28px;
+  box-shadow:var(--shadow);
+  border:1.5px solid var(--pink);
+}
+.form-card-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.3rem;color:var(--rose);
+  margin-bottom:22px;text-align:center;
+}
+
+.field{margin-bottom:16px;}
+label{
+  display:block;font-size:.78rem;font-weight:700;
+  color:var(--grey);margin-bottom:5px;letter-spacing:.5px;text-transform:uppercase;
+}
+input[type=text], select{
+  width:100%;padding:12px 16px;
+  border:1.5px solid #f0d0da;border-radius:12px;
+  font-family:'Noto Sans HK',sans-serif;font-size:.95rem;
+  background:var(--light);outline:none;
+  transition:border .2s,box-shadow .2s;
+  color:var(--black);
+}
+input:focus,select:focus{
+  border-color:var(--pink-dark);
+  box-shadow:0 0 0 3px rgba(232,117,138,.12);
+  background:white;
+}
+input::placeholder{color:#cca0aa;}
+
+.tier-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+}
+.tier-btn{
+  padding:10px 8px;border-radius:12px;
+  border:1.5px solid #f0d0da;
+  background:var(--light);cursor:pointer;
+  font-family:'Noto Sans HK',sans-serif;
+  font-size:.83rem;font-weight:500;
+  text-align:center;transition:all .15s;
+  color:var(--black);
+}
+.tier-btn:hover{border-color:var(--pink-dark);background:var(--warm);}
+.tier-btn.selected{
+  border-color:var(--rose);background:var(--warm);
+  color:var(--rose);font-weight:700;
+  box-shadow:0 0 0 3px rgba(192,57,90,.1);
+}
+.tier-emoji{display:block;font-size:1.4rem;margin-bottom:3px;}
+
+.generate-btn{
+  width:100%;padding:15px;margin-top:8px;
+  background:linear-gradient(135deg,var(--rose),var(--deep));
+  color:white;border:none;border-radius:14px;
+  font-family:'Noto Sans HK',sans-serif;
+  font-size:1rem;font-weight:700;cursor:pointer;
+  transition:transform .15s,box-shadow .15s;
+  box-shadow:0 4px 20px rgba(192,57,90,.35);
+  letter-spacing:.5px;
+}
+.generate-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(192,57,90,.4);}
+.generate-btn:active{transform:translateY(0);}
+
+/* CARD PREVIEW */
+.preview-section{
+  position:relative;z-index:1;
+  max-width:560px;margin:24px auto 0;
+  padding:0 20px 60px;
+  display:none;
+}
+.preview-section.show{display:block;animation:fadeUp .4s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+.preview-label{
+  text-align:center;font-size:.78rem;color:var(--grey);
+  margin-bottom:14px;letter-spacing:.5px;text-transform:uppercase;
+}
+canvas#memberCard{
+  width:100%;border-radius:20px;
+  box-shadow:0 12px 48px rgba(192,57,90,.22);
+  display:block;
+}
+
+.action-row{
+  display:flex;gap:10px;margin-top:16px;
+}
+.dl-btn{
+  flex:1;padding:13px;border-radius:12px;border:none;
+  font-family:'Noto Sans HK',sans-serif;
+  font-size:.92rem;font-weight:700;cursor:pointer;
+  transition:all .15s;
+}
+.dl-btn-main{
+  background:linear-gradient(135deg,var(--rose),var(--deep));
+  color:white;box-shadow:0 4px 18px rgba(192,57,90,.3);
+}
+.dl-btn-main:hover{transform:translateY(-2px);}
+.dl-btn-share{
+  background:var(--warm);color:var(--rose);
+  border:1.5px solid var(--pink);
+}
+.dl-btn-share:hover{background:var(--pink);}
+
+/* EASTER EGG TOAST */
+#egg-toast{
+  position:fixed;top:24px;left:50%;transform:translateX(-50%) translateY(-80px);
+  background:var(--deep);color:white;
+  padding:12px 24px;border-radius:40px;
+  font-size:.88rem;font-weight:600;
+  box-shadow:0 8px 32px rgba(107,21,48,.4);
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1);
+  z-index:999;white-space:nowrap;
+}
+#egg-toast.show{transform:translateX(-50%) translateY(0);}
+
+/* FOOTER */
+.footer{
+  text-align:center;padding:20px;
+  font-size:.7rem;color:var(--grey);
+  position:relative;z-index:1;
+}
+
+/* SPARKLE ANIMATION */
+.sparkle{
+  position:fixed;pointer-events:none;z-index:999;
+  font-size:1.4rem;
+  animation:sparklefly 1s ease-out forwards;
+}
+@keyframes sparklefly{
+  0%{opacity:1;transform:translateY(0) scale(1);}
+  100%{opacity:0;transform:translateY(-80px) scale(0.3);}
+}
+</style>
+</head>
+<body>
+
+<div id="egg-toast">🐷 哦！係你呀！</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🐷 官方應援會</div>
+  <span class="hero-pig">🐷</span>
+  <h1 class="hero-title">Pegpeg Pig<br><span>朱碧麗應援會</span></h1>
+  <div class="hero-sub">免費入會 · 無需登記 · 即刻生成會員證</div>
+  <div class="hero-drama">失眠藥中篇劇場 · 辭職前的莫先生的辦公室迷你故事劇場</div>
+  <div class="counter-wrap">
+    <div>
+      <div class="counter-num" id="counter">--</div>
+      <div class="counter-label">已入會豬豬 🐷</div>
+    </div>
+  </div>
+</div>
+
+<!-- FORM -->
+<div class="form-section">
+  <div class="form-card">
+    <div class="form-card-title">✨ 生成你的會員證</div>
+
+    <div class="field">
+      <label>你的名字／花名</label>
+      <input type="text" id="member-name" placeholder="例如：大明豬、Peggy迷..." maxlength="20">
+    </div>
+
+    <div class="field">
+      <label>選擇會員等級</label>
+      <div class="tier-grid">
+        <div class="tier-btn selected" onclick="selectTier(this,'小小 Pegpeg Pig')" data-tier="小小 Pegpeg Pig">
+          <span class="tier-emoji">🐷</span>小小 Pegpeg Pig
+        </div>
+        <div class="tier-btn" onclick="selectTier(this,'Pegpeg Pig')" data-tier="Pegpeg Pig">
+          <span class="tier-emoji">🐽</span>Pegpeg Pig
+        </div>
+        <div class="tier-btn" onclick="selectTier(this,'超級 Pegpeg Pig')" data-tier="超級 Pegpeg Pig">
+          <span class="tier-emoji">💕</span>超級 Pegpeg Pig
+        </div>
+        <div class="tier-btn" onclick="selectTier(this,'非常 Pegpeg Pig')" data-tier="非常 Pegpeg Pig">
+          <span class="tier-emoji">👑</span>非常 Pegpeg Pig
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>你最欣賞 Peggy 哪一點？</label>
+      <input type="text" id="member-reason" placeholder="例如：她的聲音好好聽！" maxlength="30">
+    </div>
+
+    <button class="generate-btn" onclick="generateCard()">
+      🐷 立即生成會員證
+    </button>
+  </div>
+</div>
+
+<!-- PREVIEW -->
+<div class="preview-section" id="preview-section">
+  <div class="preview-label">你的專屬會員證 — 截圖或下載後貼回聊天室！</div>
+  <canvas id="memberCard" width="800" height="480"></canvas>
+  <div class="action-row">
+    <button class="dl-btn dl-btn-main" onclick="downloadCard()">⬇ 下載會員證</button>
+    <button class="dl-btn dl-btn-share" onclick="generateCard()">🔄 重新生成</button>
+  </div>
+</div>
+
+<div class="footer">
+  Pegpeg Pig · 朱碧麗應援會 · 非官方粉絲製作<br>
+  失眠藥中篇劇場 · 辭職前的莫先生的辦公室迷你故事劇場
+</div>
+
+<script>
+// ===== EASTER EGGS =====
+const EASTER_EGGS = {
+  'anthony': '💕 Peggy 嘅愛人都係粉絲？感動！',
+  '吳梓傑': '💕 Peggy 嘅愛人都係粉絲？感動！',
+  'mok': '😏 莫先生你又嚟取笑 Peggy 啦？',
+  '莫言憂': '😏 莫先生你又嚟取笑 Peggy 啦？',
+  'woody': '💔 Woody 到此一遊⋯⋯望住 Peggy 同 Anthony 好幸福⋯⋯',
+};
+
+// ===== COUNTER =====
+let memberCount = parseInt(localStorage.getItem('ppg_count') || '0');
+function updateCounter(){
+  const el = document.getElementById('counter');
+  // Animate counting up
+  let start = 0;
+  const end = memberCount + 147; // base + local
+  const dur = 1200;
+  const step = Math.ceil(end / (dur/16));
+  const timer = setInterval(()=>{
+    start = Math.min(start+step, end);
+    el.textContent = start;
+    if(start>=end) clearInterval(timer);
+  },16);
+}
+window.addEventListener('load', updateCounter);
+
+// ===== TIER SELECT =====
+let selectedTier = '小小 Pegpeg Pig';
+function selectTier(el, tier){
+  document.querySelectorAll('.tier-btn').forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedTier = tier;
+  spawnSparkles(el);
+}
+
+// ===== SPARKLES =====
+function spawnSparkles(fromEl){
+  const rect = fromEl ? fromEl.getBoundingClientRect() : {left:window.innerWidth/2, top:window.innerHeight/2, width:0, height:0};
+  const emojis = ['✨','🌸','💕','🐷','⭐','🌟'];
+  for(let i=0;i<5;i++){
+    setTimeout(()=>{
+      const s = document.createElement('div');
+      s.className = 'sparkle';
+      s.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      s.style.left = (rect.left + rect.width/2 + (Math.random()-0.5)*80) + 'px';
+      s.style.top = (rect.top + window.scrollY) + 'px';
+      document.body.appendChild(s);
+      setTimeout(()=>s.remove(), 1000);
+    }, i*80);
+  }
+}
+
+// ===== EASTER EGG CHECK =====
+function checkEasterEgg(name){
+  const key = name.toLowerCase().replace(/\s/g,'');
+  for(const [k,v] of Object.entries(EASTER_EGGS)){
+    if(key.includes(k.toLowerCase())){
+      showEgg(v); return true;
+    }
+  }
+  return false;
+}
+function showEgg(msg){
+  const t = document.getElementById('egg-toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3500);
+}
+
+// ===== GENERATE CARD =====
+const TIER_COLORS = {
+  '小小 Pegpeg Pig': {bg:['#fce4ec','#f8bbd0'], accent:'#e8758a', badge:'#c0395a'},
+  'Pegpeg Pig':      {bg:['#ffd6e0','#ffb3c6'], accent:'#d45a72', badge:'#a02040'},
+  '超級 Pegpeg Pig': {bg:['#ffe4b0','#ffd080'], accent:'#c87c00', badge:'#8b5500'},
+  '非常 Pegpeg Pig': {bg:['#f3e5f5','#e1bee7'], accent:'#9c27b0', badge:'#6a0080'},
+};
+const TIER_EMOJI = {'小小 Pegpeg Pig':'🐷','Pegpeg Pig':'🐽','超級 Pegpeg Pig':'💕','非常 Pegpeg Pig':'👑'};
+
+function generateCard(){
+  const name = document.getElementById('member-name').value.trim() || '匿名豬豬';
+  const reason = document.getElementById('member-reason').value.trim() || '就係鍾意！';
+
+  checkEasterEgg(name);
+
+  // Increment counter
+  memberCount++;
+  localStorage.setItem('ppg_count', memberCount);
+  document.getElementById('counter').textContent = memberCount + 147;
+
+  const tier = selectedTier;
+  const col = TIER_COLORS[tier];
+  const memberNo = 'PPP-' + String((memberCount + 147)).padStart(4,'0');
+  const today = new Date().toLocaleDateString('zh-HK',{year:'numeric',month:'long',day:'numeric'});
+
+  const canvas = document.getElementById('memberCard');
+  const ctx = canvas.getContext('2d');
+  canvas.width = 800; canvas.height = 480;
+
+  // BG gradient
+  const bg = ctx.createLinearGradient(0,0,800,480);
+  bg.addColorStop(0, col.bg[0]);
+  bg.addColorStop(1, col.bg[1]);
+  ctx.fillStyle = bg;
+  roundRect(ctx,0,0,800,480,28); ctx.fill();
+
+  // Decorative circles
+  ctx.beginPath(); ctx.arc(720,60,120,0,Math.PI*2);
+  ctx.fillStyle='rgba(255,255,255,.15)'; ctx.fill();
+  ctx.beginPath(); ctx.arc(80,420,90,0,Math.PI*2);
+  ctx.fillStyle='rgba(255,255,255,.10)'; ctx.fill();
+  ctx.beginPath(); ctx.arc(400,500,200,0,Math.PI*2);
+  ctx.fillStyle='rgba(255,255,255,.06)'; ctx.fill();
+
+  // Left pink panel
+  ctx.fillStyle='rgba(255,255,255,.22)';
+  roundRect(ctx,24,24,220,432,20); ctx.fill();
+
+  // Big pig emoji
+  ctx.font='88px Arial';
+  ctx.textAlign='center';
+  ctx.fillText('🐷',134,180);
+
+  // Tier badge
+  ctx.fillStyle=col.badge;
+  roundRect(ctx,54,198,160,32,16); ctx.fill();
+  ctx.fillStyle='white';
+  ctx.font='bold 15px Noto Sans HK,sans-serif';
+  ctx.fillText(TIER_EMOJI[tier]+' '+tier, 134, 219);
+
+  // Member No on left
+  ctx.fillStyle='rgba(0,0,0,.3)';
+  ctx.font='10px Space Mono,monospace';
+  ctx.fillText(memberNo, 134, 260);
+
+  // Member since
+  ctx.fillStyle='rgba(0,0,0,.25)';
+  ctx.font='9px Noto Sans HK,sans-serif';
+  ctx.fillText('入會日期', 134, 295);
+  ctx.fillStyle='rgba(0,0,0,.5)';
+  ctx.font='bold 11px Noto Sans HK,sans-serif';
+  ctx.fillText(today, 134, 312);
+
+  // Barcode-style
+  ctx.fillStyle='rgba(0,0,0,.12)';
+  ctx.font='7px Space Mono,monospace';
+  ctx.fillText('||||||| PEGPEG PIG |||||||', 134, 430);
+
+  // RIGHT SIDE
+  // Header
+  ctx.textAlign='left';
+  ctx.fillStyle=col.badge;
+  ctx.font='bold 11px Noto Sans HK,sans-serif';
+  ctx.fillText('PEGPEG PIG · 朱碧麗應援會', 268, 58);
+
+  // Divider
+  ctx.fillStyle=col.accent;
+  ctx.fillRect(268,66,440,2);
+
+  // Big name
+  ctx.fillStyle=col.badge;
+  ctx.font='bold 42px Playfair Display,serif';
+  ctx.textAlign='left';
+  // Truncate long names
+  let displayName = name;
+  ctx.font='bold 42px Playfair Display,serif';
+  while(ctx.measureText(displayName).width > 430 && displayName.length > 2){
+    displayName = displayName.slice(0,-1);
+  }
+  ctx.fillText(displayName, 268, 128);
+
+  // 正式會員 sub
+  ctx.fillStyle=col.accent;
+  ctx.font='14px Noto Sans HK,sans-serif';
+  ctx.fillText('正式認證會員 ✓', 268, 155);
+
+  // Divider 2
+  ctx.fillStyle='rgba(0,0,0,.08)';
+  ctx.fillRect(268,170,440,1);
+
+  // Why love Peggy
+  ctx.fillStyle='rgba(0,0,0,.35)';
+  ctx.font='11px Noto Sans HK,sans-serif';
+  ctx.fillText('最欣賞 Peggy 的地方', 268, 196);
+  ctx.fillStyle=col.badge;
+  ctx.font='bold 17px Noto Sans HK,sans-serif';
+  // Wrap reason
+  wrapText(ctx, '「'+reason+'」', 268, 220, 430, 22);
+
+  // Quote from Peggy
+  ctx.fillStyle='rgba(0,0,0,.2)';
+  ctx.fillRect(268,265,440,1);
+
+  ctx.fillStyle=col.accent;
+  ctx.font='italic 13px Playfair Display,serif';
+  ctx.fillText('"持有此證，即為 Pegpeg Pig 認證會員"', 268, 294);
+
+  // Bottom row
+  ctx.fillStyle=col.badge;
+  ctx.font='bold 20px Noto Sans HK,sans-serif';
+  ctx.fillText('朱碧麗 Peggy', 268, 360);
+  ctx.fillStyle=col.accent;
+  ctx.font='12px Noto Sans HK,sans-serif';
+  ctx.fillText('失眠藥中篇劇場 · 創作部 · 撰稿', 268, 380);
+
+  // Member No right side
+  ctx.fillStyle='rgba(0,0,0,.18)';
+  ctx.font='10px Space Mono,monospace';
+  ctx.textAlign='right';
+  ctx.fillText(memberNo, 720, 430);
+
+  ctx.fillStyle='rgba(0,0,0,.15)';
+  ctx.font='9px Noto Sans HK,sans-serif';
+  ctx.fillText('失眠藥中篇劇場 · 辭職前的莫先生的辦公室迷你故事劇場', 720, 448);
+
+  // Show preview
+  document.getElementById('preview-section').classList.add('show');
+  document.getElementById('preview-section').scrollIntoView({behavior:'smooth',block:'center'});
+
+  spawnSparkles(null);
+}
+
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+  ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();
+}
+
+function wrapText(ctx,text,x,y,maxW,lineH){
+  const chars=text.split('');let line='';
+  for(let c of chars){
+    const t=line+c;
+    if(ctx.measureText(t).width>maxW&&line){ctx.fillText(line,x,y);line=c;y+=lineH;}
+    else line=t;
+  }
+  ctx.fillText(line,x,y);
+}
+
+function downloadCard(){
+  const name = document.getElementById('member-name').value.trim() || '匿名豬豬';
+  const link = document.createElement('a');
+  link.download = `PegpegPig_會員證_${name}.png`;
+  link.href = document.getElementById('memberCard').toDataURL('image/png');
+  link.click();
+}
+</script>
+</body>
+</html>
